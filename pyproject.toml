@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyzktools"
+description = "Pure-Python implementations and utilities for zkSNARK proving systems (Groth16, PLONK)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Your Name" },
+]
+keywords = ["zk", "snark", "groth16", "plonk", "pairing", "bls12-381"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+dependencies = []
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7",
+  "ruff>=0.6",
+  "mypy>=1.8",
+  "build>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/klizz111/pyzktools"
+Repository = "https://github.com/klizz111/pyzktools"
+Issues = "https://github.com/klizz111/pyzktools/issues"
+
+[tool.hatch.version]
+path = "src/pyzktools/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pyzktools"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pyzktools"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+strict_equality = true
+check_untyped_defs = true
+files = ["src"]
