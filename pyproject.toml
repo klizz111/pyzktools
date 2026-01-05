@@ -30,6 +30,11 @@ dev = [
   "build>=1.0",
 ]
 
+# Real curve/pairing backend (optional)
+pyecc = [
+  "py-ecc>=7.0.0",
+]
+
 [project.urls]
 Homepage = "https://github.com/klizz111/pyzktools"
 Repository = "https://github.com/klizz111/pyzktools"
