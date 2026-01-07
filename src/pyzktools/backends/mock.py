@@ -166,6 +166,12 @@ class MockPairingBackend:
     def g2_add(self, p: G2, q: G2) -> G2:
         return p + q
 
+    def g1_mul(self, p: G1, s: F) -> G1:
+        return p * s
+
+    def g2_mul(self, p: G2, s: F) -> G2:
+        return p * s
+
     def msm_g1(self, bases: list[G1], scalars: list[F]) -> G1:
         if len(bases) != len(scalars):
             raise ValueError("msm length mismatch")

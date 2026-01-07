@@ -52,15 +52,21 @@ class Groth16CRS(Generic[TScalar, TG1, TG2]):
     delta_g2: TG2
     delta_g1: TG1
 
-    # Query vectors in G1/G2 for linear combinations
-    # A_query_g1[i] corresponds to [A_i(tau)]_1
-    # B_query_g2[i] corresponds to [B_i(tau)]_2
+    # Prover query vectors
+    # - a_query_g1[i] corresponds to [A_i(tau)]_1
+    # - b_query_g1[i] corresponds to [B_i(tau)]_1
+    # - b_query_g2[i] corresponds to [B_i(tau)]_2
     a_query_g1: Sequence[TG1]
+    b_query_g1: Sequence[TG1]
     b_query_g2: Sequence[TG2]
 
-    # For C, Groth16 uses ( (beta*A + alpha*B + C)/delta ) in G1;
-    # we model a pre-built query that allows adding sum a_i * C_i(tau) as a G1 element.
-    c_query_g1: Sequence[TG1]
+    # l_query_g1: for private variables only (i > n_public), already divided by delta
+    # This corresponds to the common "L" or "h" query in implementations.
+    l_query_g1: Sequence[TG1]
+
+    # h_query_g1: query for H(tau)*Z(tau)/delta in G1 (one basis per coefficient if using poly form).
+    # Under our eval-only contract we accept a single group element basis to be scaled by h_scalar.
+    h_query_g1: TG1
 
     # For public inputs, verifiers need IC in G1:
     # vk_x = IC[0] + sum_{j} input_j * IC[j+1]

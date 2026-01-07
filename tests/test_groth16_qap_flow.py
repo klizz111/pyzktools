@@ -34,15 +34,17 @@ def test_groth16_qap_happy_path_mock():
         delta_g2=be.g2(1),
         delta_g1=be.g1(1),
         a_query_g1=[be.g1(0), be.g1(0), be.g1(0)],
+        b_query_g1=[be.g1(0), be.g1(0), be.g1(0)],
         b_query_g2=[be.g2(0), be.g2(0), be.g2(0)],
-        c_query_g1=[be.g1(0), be.g1(0), be.g1(0)],
+        l_query_g1=[be.g1(0)],
+        h_query_g1=be.g1(0),
         ic_g1=[be.g1(0), be.g1(0)],
     )
 
-    inst = Groth16QAPInstance(qap=qap)
+    inst = Groth16QAPInstance(qap=qap, h_scalar=be.f(0), n_public=1)
 
     public_inputs = [be.f(0)]
-    proof = prove_qap(be, crs, inst, witness=w, public_inputs=public_inputs)
+    proof = prove_qap(be, crs, inst, witness=w, public_inputs=public_inputs, r=be.f(0), s=be.f(0))
 
     assert verify_qap(be, crs, proof, public_inputs=public_inputs) is True
 
@@ -60,13 +62,15 @@ def test_groth16_qap_rejects_bad_public_input_length():
         delta_g2=be.g2(1),
         delta_g1=be.g1(1),
         a_query_g1=[be.g1(1)],
+        b_query_g1=[be.g1(1)],
         b_query_g2=[be.g2(1)],
-        c_query_g1=[be.g1(1)],
+        l_query_g1=[],
+        h_query_g1=be.g1(0),
         ic_g1=[be.g1(0)],
     )
 
-    inst = Groth16QAPInstance(qap=qap)
-    proof = prove_qap(be, crs, inst, witness=[be.f(1)], public_inputs=[])
+    inst = Groth16QAPInstance(qap=qap, h_scalar=be.f(0), n_public=0)
+    proof = prove_qap(be, crs, inst, witness=[be.f(1)], public_inputs=[], r=be.f(0), s=be.f(0))
 
     try:
         verify_qap(be, crs, proof, public_inputs=[be.f(1)])
