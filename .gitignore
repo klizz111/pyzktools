@@ -23,4 +23,7 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
+# PIPENV
+Pipfile.lock
+
 README_internal.md
