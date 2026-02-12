@@ -1,39 +1,58 @@
 # pyzktools
 
-一个zkSNARK工具箱
+A zk-SNARK toolkit
 
 ## FEATURES
 
 + Groth16
 + PLONK (TODO)
-+ R1CS/算术化工具（TODO）
++ R1CS/Arithmetic（TODO）
 + TRUSTED SETUP （TODO）
 
-## 安装
+## Installation
 
-### 安装（开发/本地）
+### Basic
 
-```powershell
-python -m pip install -U pip
+```bash
 python -m pip install -e .
 ```
 
-### 安装开发依赖
+### Development
 
-```powershell
+```bash
 python -m pip install -e ".[dev]"
 ```
 
-### 启用 BLS12-381
+### Activate BLS12-381
 
-```powershell
+```bash
 python -m pip install -e ".[pyecc]"
 ```
 
-或同时安装：
+or install both dev dependencies and BLS12-381 support:
 
-```powershell
+```bash
 python -m pip install -e ".[dev,pyecc]"
+```
+
+## Examples
+
+Groth16（QAP-eval-only）：
+
+```bash
+python examples/groth16_qap_mock.py
+```
+
+"a^2 + b^2 = c^2" demo（QAP-eval-only）：
+
+```bash
+python examples/groth16_pythagorean.py
+
+Groth16（QAP-eval-only）pairing （BLS12-381 via py_ecc）：
+
+```bash
+python -m pip install -e ".[pyecc]"
+python examples/groth16_pairing_identity.py
 ```
 
 ## License
@@ -43,3 +62,4 @@ MIT
 ## Thanks
 
 + [py_ecc]()
++ [SnarkJS](https://github.com/iden3/snarkjs)

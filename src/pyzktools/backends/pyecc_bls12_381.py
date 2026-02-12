@@ -46,11 +46,36 @@ def _mod_fr(x: int) -> int:
 class PyEccBLS12381Backend:
     """A minimal backend wrapper."""
 
-    def g1_inf(self) -> G1Point:
+    # NOTE:
+    # py_ecc exports:
+    #   - G1 / G2: generator points
+    #   - Z1 / Z2: point at infinity (neutral element)
+    # Our older API used g1_inf/g2_inf ambiguously; for backwards-compat we keep
+    # it returning the generator, and add explicit g1_zero/g2_zero.
+
+    def g1_gen(self) -> G1Point:
         return G1
 
-    def g2_inf(self) -> G2Point:
+    def g2_gen(self) -> G2Point:
         return G2
+
+    def g1_zero(self) -> G1Point:
+        from py_ecc.bls12_381 import Z1
+
+        return Z1
+
+    def g2_zero(self) -> G2Point:
+        from py_ecc.bls12_381 import Z2
+
+        return Z2
+
+    def g1_inf(self) -> G1Point:
+        # Back-compat alias for generator.
+        return self.g1_gen()
+
+    def g2_inf(self) -> G2Point:
+        # Back-compat alias for generator.
+        return self.g2_gen()
 
     def g1_add(self, p: G1Point, q: G1Point) -> G1Point:
         return add(p, q)
@@ -77,7 +102,7 @@ class PyEccBLS12381Backend:
     def msm_g1(self, bases: Sequence[G1Point], scalars: Sequence[Scalar]) -> G1Point:
         if len(bases) != len(scalars):
             raise ValueError("msm length mismatch")
-        acc = self.g1_inf()
+        acc = self.g1_zero()
         for b0, s0 in zip(bases, scalars, strict=True):
             acc = self.g1_add(acc, self.g1_mul(b0, int(s0)))
         return acc
@@ -85,7 +110,7 @@ class PyEccBLS12381Backend:
     def msm_g2(self, bases: Sequence[G2Point], scalars: Sequence[Scalar]) -> G2Point:
         if len(bases) != len(scalars):
             raise ValueError("msm length mismatch")
-        acc = self.g2_inf()
+        acc = self.g2_zero()
         for b0, s0 in zip(bases, scalars, strict=True):
             acc = self.g2_add(acc, self.g2_mul(b0, int(s0)))
         return acc

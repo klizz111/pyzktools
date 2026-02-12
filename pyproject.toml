@@ -9,7 +9,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [
-  { name = "Your Name" },
+  { name = "klizz111" },
 ]
 keywords = ["zk", "snark", "groth16", "plonk", "pairing", "bls12-381"]
 classifiers = [
@@ -19,7 +19,9 @@ classifiers = [
   "Operating System :: OS Independent",
   "Typing :: Typed",
 ]
-dependencies = []
+dependencies = [
+  "py_ecc = >=7.0.0",
+]
 dynamic = ["version"]
 
 [project.optional-dependencies]
@@ -30,7 +32,6 @@ dev = [
   "build>=1.0",
 ]
 
-# Real curve/pairing backend (optional)
 pyecc = [
   "py-ecc>=7.0.0",
 ]
